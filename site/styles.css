@@ -186,7 +186,10 @@ a {
   border: 3px solid var(--night);
   border-radius: 14px;
   background:
-    radial-gradient(circle, rgb(24 23 56 / 18%) 1.6px, transparent 2px) 5px 5px / 18px 18px,
+    radial-gradient(circle at 17% 23%, rgb(24 23 56 / 18%) 1.6px, transparent 2px),
+    radial-gradient(circle at 40% 72%, rgb(24 23 56 / 18%) 1.6px, transparent 2px),
+    radial-gradient(circle at 75% 31%, rgb(24 23 56 / 18%) 1.6px, transparent 2px),
+    radial-gradient(circle at 89% 83%, rgb(24 23 56 / 18%) 1.6px, transparent 2px),
     var(--coral);
   box-shadow: 10px 12px 0 var(--aqua), 14px 18px 0 rgb(0 0 0 / 19%);
   transform: rotate(-7deg);
@@ -532,33 +535,18 @@ a {
   opacity: 0.75;
 }
 
-.consent-box {
-  margin: 4px 0 15px;
-  padding: 13px;
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
+.submission-disclosure {
+  margin: 3px 0 12px;
+  padding: 12px 13px;
   border: 1px solid #aaa58d;
   border-radius: 5px;
   background: #fff9df;
-}
-
-.consent-box input {
-  width: 22px;
-  height: 22px;
-  margin: 1px 0 0;
-  accent-color: var(--night);
-}
-
-.consent-box label {
   color: #464358;
   font-size: 12px;
-  line-height: 1.5;
-  cursor: pointer;
+  line-height: 1.55;
 }
 
-.consent-box strong {
+.submission-disclosure strong {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -582,8 +570,8 @@ a {
   position: fixed;
   width: min(540px, calc(100vw - 32px));
   max-width: 540px;
-  max-height: min(90dvh, 820px);
-  padding: 36px clamp(22px, 6vw, 42px) 30px;
+  max-height: min(94dvh, 820px);
+  padding: 28px clamp(22px, 6vw, 42px) 22px;
   overflow: auto;
   border: 2px solid var(--night);
   border-radius: 11px;
@@ -593,7 +581,7 @@ a {
 }
 
 .surprise-dialog[open] {
-  animation: dialog-arrive 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: ticket-unseal 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .surprise-dialog::backdrop {
@@ -644,9 +632,14 @@ a {
   text-wrap: balance;
 }
 
+.surprise-dialog[open] .dialog-content > h2 {
+  animation: hurray-stamp 460ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center;
+}
+
 .dialog-greeting {
   max-width: 37ch;
-  margin: 11px 0 14px;
+  margin: 8px 0 9px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.5;
@@ -672,7 +665,7 @@ a {
 .gift-box-button {
   min-width: 210px;
   min-height: 44px;
-  padding: 5px 12px 10px;
+  padding: 5px 12px 6px;
   display: grid;
   justify-items: center;
   gap: 4px;
@@ -701,9 +694,13 @@ a {
 .gift-box-art {
   position: relative;
   width: 174px;
-  height: 146px;
+  height: 126px;
   display: block;
   transition: transform 160ms ease-out;
+}
+
+.surprise-dialog[open] .gift-box-art {
+  animation: parcel-rattle 520ms 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .gift-box-body {
@@ -716,7 +713,10 @@ a {
   border: 3px solid var(--night);
   border-radius: 5px 5px 9px 9px;
   background:
-    radial-gradient(circle, rgb(24 23 56 / 18%) 1.5px, transparent 2px) 4px 4px / 17px 17px,
+    radial-gradient(circle at 14% 22%, rgb(24 23 56 / 18%) 1.5px, transparent 2px),
+    radial-gradient(circle at 37% 76%, rgb(24 23 56 / 18%) 1.5px, transparent 2px),
+    radial-gradient(circle at 72% 29%, rgb(24 23 56 / 18%) 1.5px, transparent 2px),
+    radial-gradient(circle at 88% 81%, rgb(24 23 56 / 18%) 1.5px, transparent 2px),
     var(--coral);
   box-shadow: 5px 6px 0 var(--aqua);
 }
@@ -735,7 +735,7 @@ a {
 .gift-box-lid {
   position: absolute;
   z-index: 1;
-  top: 45px;
+  top: 25px;
   right: 16px;
   left: 16px;
   height: 34px;
@@ -785,7 +785,11 @@ a {
 }
 
 .gift-box-button.is-open .gift-box-lid {
-  transform: translate(-13px, -29px) rotate(-15deg);
+  transform: translate(-18px, -42px) rotate(-34deg);
+}
+
+.gift-box-button.is-open {
+  margin-bottom: -18px;
 }
 
 .gift-box-prompt {
@@ -805,11 +809,38 @@ a {
   position: relative;
   width: 100%;
   margin-top: 13px;
-  padding: 22px 19px 17px;
+  padding: 15px 16px 13px;
   border: 1px dashed #85826f;
   border-radius: 7px;
   background: var(--paper-light);
-  animation: gift-arrive 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  clip-path: inset(0 0 96% 0 round 7px);
+  opacity: 0;
+  transform: perspective(900px) rotateX(-11deg);
+  transform-origin: top center;
+  transition:
+    clip-path 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 140ms ease-out,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.revealed-gift.is-revealed {
+  clip-path: inset(0 round 7px);
+  opacity: 1;
+  transform: perspective(900px) rotateX(0);
+}
+
+.gift-illustration {
+  min-height: 84px;
+  margin: 0 0 8px;
+  display: grid;
+  place-items: center;
+}
+
+.gift-image {
+  display: block;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
 }
 
 .ticket-stamp {
@@ -839,25 +870,48 @@ a {
   text-align: left;
 }
 
-@keyframes dialog-arrive {
+@keyframes ticket-unseal {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    clip-path: inset(0 0 86% 0 round 9px);
+    transform: scale(0.96) rotate(-0.5deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    clip-path: inset(0 round 9px);
+    transform: scale(1) rotate(0);
   }
 }
 
-@keyframes gift-arrive {
-  from {
+@keyframes hurray-stamp {
+  0% {
     opacity: 0;
-    transform: translateY(7px);
+    transform: scale(1.2) rotate(-4deg);
   }
-  to {
+  68% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(0.97) rotate(1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes parcel-rattle {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  18% {
+    transform: translate(-5px, 0) rotate(-2deg);
+  }
+  36% {
+    transform: translate(5px, 0) rotate(2deg);
+  }
+  54% {
+    transform: translate(-3px, 0) rotate(-1deg);
+  }
+  76% {
+    transform: translate(0, -4px) rotate(0.5deg);
   }
 }
 
@@ -892,10 +946,24 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 18px;
   border-top: 1px solid rgb(255 255 255 / 15%);
   color: #c1bfd9;
   font-size: 12px;
+}
+
+.art-credit {
+  max-width: 46ch;
+  margin: 0;
+  color: #c1bfd9;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.art-credit a {
+  color: #e0deee;
+  text-underline-offset: 2px;
 }
 
 .noscript-note {
@@ -1053,7 +1121,7 @@ a {
   }
 
   .surprise-dialog {
-    padding: 34px 20px 24px;
+    padding: 26px 16px 18px;
   }
 
   .dialog-close {
@@ -1073,6 +1141,20 @@ a {
     min-height: 66px;
     font-size: 11px;
   }
+
+  .art-credit {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .gift-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .gift-illustration {
+    min-height: 76px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1081,20 +1163,31 @@ a {
   }
 
   .surprise-dialog[open],
-  .revealed-gift {
+  .surprise-dialog[open] .dialog-content > h2,
+  .surprise-dialog[open] .gift-box-art {
     animation: none;
   }
 
   .gift-box-art,
   .gift-box-lid,
   .reveal-button,
+  .revealed-gift,
   .gift-box-button:hover:not(:disabled) .gift-box-art {
     transition: none;
   }
 
-  .gift-box-button:hover:not(:disabled) .gift-box-art,
-  .reveal-button:hover,
-  .gift-box-button.is-open .gift-box-lid {
+  .revealed-gift:not([hidden]) {
+    clip-path: none;
+    opacity: 1;
     transform: none;
+  }
+
+  .gift-box-button:hover:not(:disabled) .gift-box-art,
+  .reveal-button:hover {
+    transform: none;
+  }
+
+  .gift-box-button.is-open .gift-box-lid {
+    transform: translate(-18px, -42px) rotate(-34deg);
   }
 }

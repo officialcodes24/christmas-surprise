@@ -14,9 +14,9 @@
     <!--
       THESIS: A Christmas surprise is addressed like a parcel made for one person; this refuses the generic greeting-card hero.
       OWN-WORLD: A night-shift parcel desk in midnight indigo, lemon stock, coral tape, and aqua route marks; bold sans lettering and die-cut gift tags.
-      STORY: Add your name, relationship, and what you call the host; consent to emailing your answers, then open a surprise box inside a celebratory dialog.
+      STORY: Add your name, relationship, and what you call the host; read the submission disclosure, then open a surprise box inside a celebratory dialog.
       FIRST VIEWPORT: A stamped wordmark sits above an oversized greeting and wrapped parcel on the left; a bright paper gift-tag form fills the right; the reveal action and privacy note remain visible.
-      FORM: Grounded direction 7, staged as a numbered parcel teardown; seed key 69594408.
+      FORM: Grounded direction 7, staged as a numbered parcel teardown with an explicit send disclosure; seed key 69594408.
     -->
     <a class="skip-link" href="#surprise-form">Skip to your surprise</a>
 
@@ -35,7 +35,7 @@
     <main class="page-shell">
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">A little surprise, with your name on it.</h1>
-        <p class="intro-copy">Add a few little details, then open the Christmas surprise picked just for you.</p>
+        <p class="intro-copy">Add a few little details, then open one of 30 Christmas surprises picked just for you.</p>
 
         <div class="parcel-scene" aria-hidden="true">
           <div class="orbit orbit-one"></div>
@@ -89,19 +89,16 @@
             <input id="host-name" type="text" maxlength="60" placeholder="Auntie, Coach, Dee..." required>
           </div>
 
-          <div class="consent-box">
-            <input id="email-consent" type="checkbox" required>
-            <label for="email-consent">I agree to send my name, relationship, what I call the host, and my surprise result to <strong>suazgaazy@gmail.com</strong> through FormSubmit. FormSubmit retains submissions for up to 30 days. Delivery starts only after the recipient completes FormSubmit's one-time email verification.</label>
-          </div>
-
           <p class="form-status" role="status" aria-live="polite" hidden></p>
 
-          <button class="reveal-button" type="submit">
+          <p id="send-disclosure" class="submission-disclosure">Clicking <strong>Send my answers &amp; reveal</strong> sends your name, relationship, what you call the host, and your selected gift idea to <strong>suazgaazy@gmail.com</strong> through FormSubmit. FormSubmit may retain submissions for up to 30 days. Delivery starts after the recipient completes FormSubmit's one-time email verification. Nothing is sent until you activate the button below.</p>
+
+          <button class="reveal-button" type="submit" aria-describedby="send-disclosure">
             <span id="submit-label">Send my answers &amp; reveal</span>
             <span class="button-arrow" aria-hidden="true">↗</span>
           </button>
         </form>
-        <p class="privacy-note"><span class="privacy-mark" aria-hidden="true">✓</span> Your answers are not sent unless you give the required consent and submit this form.</p>
+        <p class="privacy-note"><span class="privacy-mark" aria-hidden="true">✓</span> No browser storage or additional data destination is used; details leave this page only with the submit action above.</p>
       </section>
     </main>
 
@@ -120,11 +117,14 @@
             <span class="gift-box-lid"><span class="gift-box-lid-ribbon"></span></span>
             <span class="gift-box-body"><span class="gift-box-body-ribbon"></span></span>
           </span>
-          <span id="gift-box-prompt" class="gift-box-prompt">Tap or press Enter to open your surprise</span>
+          <span id="gift-box-prompt" class="gift-box-prompt">Tap or press Enter or Space to open your surprise</span>
         </button>
 
         <section id="revealed-gift" class="revealed-gift" aria-labelledby="gift-title" hidden>
           <p class="ticket-stamp">A LITTLE<br>JUST FOR YOU</p>
+          <figure class="gift-illustration">
+            <img id="gift-image" class="gift-image" src="./assets/twemoji/books.svg" alt="A colorful stack of books" width="120" height="120" decoding="async">
+          </figure>
           <h3 id="gift-title" class="gift-title" tabindex="-1"></h3>
           <p id="gift-description" class="gift-description"></p>
           <p class="virtual-note">A little idea for a real-life moment. No parcel or purchase required.</p>
@@ -132,10 +132,11 @@
       </div>
     </dialog>
 
-    <noscript><p class="noscript-note">JavaScript is required to send your consented response. No response is submitted without it; submissions sent through FormSubmit may be retained for up to 30 days.</p></noscript>
+    <noscript><p class="noscript-note">JavaScript is required to send your response. Without it, this form cannot send your details to FormSubmit. Submissions sent through FormSubmit may be retained for up to 30 days.</p></noscript>
 
     <footer class="site-footer">
       <span>Made for a little more Christmas cheer.</span>
+      <p class="art-credit">Gift illustrations by Twemoji contributors, locally minified — <a href="https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg">source</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <span class="footer-postmark" aria-hidden="true">✳ &nbsp; ✦ &nbsp; ✳</span>
     </footer>
   </body>

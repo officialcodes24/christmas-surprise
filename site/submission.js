@@ -1,13 +1,16 @@
 export const FORMSUBMIT_AJAX_ENDPOINT = "https://formsubmit.co/ajax/suazgaazy@gmail.com";
 
-const CONSENT_RECORD = "Visitor agreed to FormSubmit processing; submissions may be retained for up to 30 days.";
+const REQUIRED_FIELDS = Object.freeze([
+  "Name",
+  "Relationship",
+  "What they call the host",
+  "Surprise gift",
+  "Surprise idea",
+]);
 
-export function createSubmission({ name, relationship, hostName, gift, consent }) {
-  if (consent !== true) {
-    throw new TypeError("Consent is required before sending your answers.");
-  }
+export function createSubmission({ name, relationship, hostName, gift }) {
   if (![name, relationship, hostName].every((value) => typeof value === "string" && value.trim())) {
-    throw new TypeError("Complete your name, relationship, and host name before sending.");
+    throw new TypeError("Complete your name, relationship, and what you call the host before sending.");
   }
   if (!gift || typeof gift.title !== "string" || typeof gift.description !== "string") {
     throw new TypeError("A surprise is required before sending your answers.");
@@ -20,13 +23,12 @@ export function createSubmission({ name, relationship, hostName, gift, consent }
     "What they call the host": hostName.trim(),
     "Surprise gift": gift.title,
     "Surprise idea": gift.description,
-    Consent: CONSENT_RECORD,
   });
 }
 
 export async function sendSubmission(submission, fetchImpl = globalThis.fetch) {
-  if (!submission || submission.Consent !== CONSENT_RECORD) {
-    throw new TypeError("A consented response is required before sending.");
+  if (!submission || !REQUIRED_FIELDS.every((field) => typeof submission[field] === "string" && submission[field].trim())) {
+    throw new TypeError("A complete response is required before sending.");
   }
   if (typeof fetchImpl !== "function") {
     throw new TypeError("This browser cannot send the response. Try a current browser.");
