@@ -103,12 +103,7 @@ export const RELATIONSHIPS = Object.freeze({
   ]),
 });
 
-const GREETING_STYLES = Object.freeze({
-  official: "Official Christmas wishes",
-  bright: "Bright Christmas wishes",
-});
-
-export function createSurprise({ name, relationship, style, random = Math.random }) {
+export function createSurprise({ name, hostName, relationship, random = Math.random }) {
   if (typeof name !== "string" || !name.trim()) {
     throw new TypeError("Enter a name to make the greeting personal.");
   }
@@ -117,12 +112,16 @@ export function createSurprise({ name, relationship, style, random = Math.random
     throw new RangeError("Names must be 60 characters or fewer.");
   }
 
-  if (!Object.hasOwn(RELATIONSHIPS, relationship)) {
-    throw new TypeError("Choose a relationship from the list.");
+  if (typeof hostName !== "string" || !hostName.trim()) {
+    throw new TypeError("Tell us what you call the host.");
   }
 
-  if (!Object.hasOwn(GREETING_STYLES, style)) {
-    throw new TypeError("Choose Official or Bright for the greeting.");
+  if (hostName.trim().length > 60) {
+    throw new RangeError("What you call the host must be 60 characters or fewer.");
+  }
+
+  if (!Object.hasOwn(RELATIONSHIPS, relationship)) {
+    throw new TypeError("Choose a relationship from the list.");
   }
 
   if (typeof random !== "function") {
@@ -136,39 +135,7 @@ export function createSurprise({ name, relationship, style, random = Math.random
   }
 
   const gift = gifts[Math.floor(value * gifts.length)];
-  const trimmedName = name.trim();
-  const greeting = style === "official"
-    ? `${GREETING_STYLES[style]} for ${trimmedName}.`
-    : `${GREETING_STYLES[style]} for ${trimmedName}!`;
+  const greeting = `Merry Christmas, ${hostName.trim()}!`;
 
   return Object.freeze({ gift, greeting });
-}
-
-export function createShareMessage({ name, greeting, gift, pageUrl }) {
-  if (typeof name !== "string" || !name.trim() || typeof greeting !== "string" || !greeting.trim()) {
-    throw new TypeError("A name and greeting are required to prepare a share message.");
-  }
-  if (!gift || typeof gift.title !== "string" || typeof gift.description !== "string") {
-    throw new TypeError("A surprise is required to prepare a share message.");
-  }
-
-  const lines = [
-    greeting,
-    "",
-    `A little surprise made for ${name.trim()}: ${gift.title}.`,
-    gift.description,
-  ];
-
-  if (typeof pageUrl === "string" && /^https?:\/\//i.test(pageUrl)) {
-    lines.push("", `Make a surprise of your own: ${pageUrl}`);
-  }
-
-  return lines.join("\n");
-}
-
-export function createWhatsAppUrl(message) {
-  if (typeof message !== "string" || !message.trim()) {
-    throw new TypeError("Add a message before opening WhatsApp.");
-  }
-  return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }

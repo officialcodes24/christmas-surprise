@@ -1,73 +1,92 @@
-import { createShareMessage, createSurprise, createWhatsAppUrl } from "./surprise.js";
+import { createSurprise } from "./surprise.js";
+import { createSubmission, sendSubmission } from "./submission.js";
 
 const form = document.querySelector("#surprise-form");
 const nameField = document.querySelector("#guest-name");
 const relationshipField = document.querySelector("#relationship");
-const result = document.querySelector("#gift-result");
-const greetingLine = document.querySelector("#greeting-line");
+const hostNameField = document.querySelector("#host-name");
+const consentField = document.querySelector("#email-consent");
+const submitButton = form.querySelector('button[type="submit"]');
+const submitLabel = document.querySelector("#submit-label");
+const formStatus = document.querySelector(".form-status");
+const dialog = document.querySelector("#surprise-dialog");
+const closeDialogButton = document.querySelector("#close-dialog");
+const guestGreeting = document.querySelector("#guest-greeting");
+const dialogGreeting = document.querySelector("#dialog-greeting");
+const openGiftButton = document.querySelector("#open-gift");
+const giftBoxPrompt = document.querySelector("#gift-box-prompt");
+const revealedGift = document.querySelector("#revealed-gift");
 const giftTitle = document.querySelector("#gift-title");
 const giftDescription = document.querySelector("#gift-description");
-const giftSymbol = document.querySelector("#gift-symbol");
-const shareMessage = document.querySelector("#share-message");
-const shareLink = document.querySelector("#share-link");
-const anotherButton = document.querySelector("#another-surprise");
 
-function currentPageUrl() {
-  const pageUrl = new URL(window.location.href);
-  pageUrl.search = "";
-  pageUrl.hash = "";
-  if (["localhost", "127.0.0.1", "::1"].includes(pageUrl.hostname)) {
-    return "";
-  }
-  return pageUrl.href;
+function prepareSurprise() {
+  const surprise = createSurprise({
+    name: nameField.value,
+    hostName: hostNameField.value,
+    relationship: relationshipField.value,
+  });
+
+  const submission = createSubmission({
+    name: nameField.value,
+    hostName: hostNameField.value,
+    relationship: relationshipField.selectedOptions[0].textContent,
+    gift: surprise.gift,
+    consent: consentField.checked,
+  });
+
+  guestGreeting.textContent = nameField.value.trim();
+  dialogGreeting.textContent = surprise.greeting;
+  giftTitle.textContent = surprise.gift.title;
+  giftDescription.textContent = surprise.gift.description;
+
+  revealedGift.hidden = true;
+  openGiftButton.disabled = false;
+  openGiftButton.classList.remove("is-open");
+  openGiftButton.setAttribute("aria-expanded", "false");
+  giftBoxPrompt.textContent = "Tap to open your surprise";
+
+  return submission;
 }
 
-function updateShareLink() {
-  const message = shareMessage.value.trim();
-  if (!message) {
-    shareLink.href = "#";
-    shareLink.setAttribute("aria-disabled", "true");
-    shareLink.tabIndex = -1;
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) {
     return;
   }
 
-  shareLink.href = createWhatsAppUrl(message);
-  shareLink.removeAttribute("aria-disabled");
-  shareLink.removeAttribute("tabindex");
-}
+  submitButton.disabled = true;
+  form.setAttribute("aria-busy", "true");
+  submitLabel.textContent = "Sending your answers…";
+  formStatus.hidden = false;
+  formStatus.textContent = "Sending your consented answers through FormSubmit…";
 
-function showSurprise() {
-  const style = form.querySelector('input[name="style"]:checked')?.value;
-  const currentSurprise = createSurprise({
-    name: nameField.value,
-    relationship: relationshipField.value,
-    style,
-  });
-
-  greetingLine.textContent = currentSurprise.greeting;
-  giftTitle.textContent = currentSurprise.gift.title;
-  giftDescription.textContent = currentSurprise.gift.description;
-  giftSymbol.textContent = currentSurprise.gift.symbol;
-  shareMessage.value = createShareMessage({
-    name: nameField.value.trim(),
-    greeting: currentSurprise.greeting,
-    gift: currentSurprise.gift,
-    pageUrl: currentPageUrl(),
-  });
-  result.hidden = false;
-  updateShareLink();
-  giftTitle.focus();
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  showSurprise();
-});
-
-anotherButton.addEventListener("click", showSurprise);
-shareMessage.addEventListener("input", updateShareLink);
-shareLink.addEventListener("click", (event) => {
-  if (shareLink.getAttribute("aria-disabled") === "true") {
-    event.preventDefault();
+  try {
+    const submission = prepareSurprise();
+    await sendSubmission(submission);
+    formStatus.hidden = true;
+    dialog.showModal();
+    openGiftButton.focus();
+  } catch {
+    formStatus.textContent = "We couldn't confirm your response. If you already received a confirmation, please don't submit it again. Otherwise, check your connection and try again.";
+  } finally {
+    submitButton.disabled = false;
+    form.removeAttribute("aria-busy");
+    submitLabel.textContent = "Send my answers & reveal";
   }
 });
+
+openGiftButton.addEventListener("click", () => {
+  if (openGiftButton.disabled) {
+    return;
+  }
+
+  revealedGift.hidden = false;
+  openGiftButton.disabled = true;
+  openGiftButton.classList.add("is-open");
+  openGiftButton.setAttribute("aria-expanded", "true");
+  giftBoxPrompt.textContent = "Surprise unwrapped!";
+  giftTitle.focus();
+});
+
+closeDialogButton.addEventListener("click", () => dialog.close());
+dialog.addEventListener("close", () => submitButton.focus());

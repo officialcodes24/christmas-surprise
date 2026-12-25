@@ -14,7 +14,7 @@
     <!--
       THESIS: A Christmas surprise is addressed like a parcel made for one person; this refuses the generic greeting-card hero.
       OWN-WORLD: A night-shift parcel desk in midnight indigo, lemon stock, coral tape, and aqua route marks; bold sans lettering and die-cut gift tags.
-      STORY: Add your name, relationship, and Official/Bright tone; reveal a locally chosen gift idea; edit the message before choosing to open WhatsApp.
+      STORY: Add your name, relationship, and what you call the host; consent to emailing your answers, then open a surprise box inside a celebratory dialog.
       FIRST VIEWPORT: A stamped wordmark sits above an oversized greeting and wrapped parcel on the left; a bright paper gift-tag form fills the right; the reveal action and privacy note remain visible.
       FORM: Grounded direction 7, staged as a numbered parcel teardown; seed key 69594408.
     -->
@@ -35,7 +35,7 @@
     <main class="page-shell">
       <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">A little surprise, with your name on it.</h1>
-        <p class="intro-copy">A few details go in. A Christmas gift idea comes out. Pick a greeting, unwrap the unexpected, and pass a little cheer along.</p>
+        <p class="intro-copy">Add a few little details, then open the Christmas surprise picked just for you.</p>
 
         <div class="parcel-scene" aria-hidden="true">
           <div class="orbit orbit-one"></div>
@@ -61,13 +61,13 @@
       <section class="gift-desk" aria-labelledby="form-title">
         <div class="desk-heading">
           <span class="desk-mark" aria-hidden="true">✳</span>
-          <h2 id="form-title">Put your name on it.</h2>
+          <h2 id="form-title">Who's this little surprise for?</h2>
         </div>
-        <p class="desk-copy">We'll make this one personal.</p>
+        <p class="desk-copy">Three quick details. One lovely surprise.</p>
 
         <form id="surprise-form" autocomplete="off">
           <div class="field">
-            <label for="guest-name"><span class="field-step" aria-hidden="true">01</span> What should we call you?</label>
+            <label for="guest-name"><span class="field-step" aria-hidden="true">01</span> What's your name?</label>
             <input id="guest-name" type="text" maxlength="60" placeholder="Your first name" required>
           </div>
 
@@ -84,61 +84,53 @@
             </select>
           </div>
 
-          <fieldset class="field greeting-field">
-            <legend><span class="field-step" aria-hidden="true">03</span> How should the greeting feel?</legend>
-            <div class="greeting-options">
-              <div class="greeting-choice">
-                <input id="style-official" name="style" type="radio" value="official" required>
-                <label for="style-official">
-                  <span class="choice-symbol" aria-hidden="true">✦</span>
-                  <span class="choice-name">Official</span>
-                  <span class="choice-caption">Classic holiday wishes</span>
-                </label>
-              </div>
-              <div class="greeting-choice">
-                <input id="style-bright" name="style" type="radio" value="bright">
-                <label for="style-bright">
-                  <span class="choice-symbol" aria-hidden="true">✳</span>
-                  <span class="choice-name">Bright</span>
-                  <span class="choice-caption">Extra sparkle, please</span>
-                </label>
-              </div>
-            </div>
-          </fieldset>
+          <div class="field">
+            <label for="host-name"><span class="field-step" aria-hidden="true">03</span> What do you call the host?</label>
+            <input id="host-name" type="text" maxlength="60" placeholder="Auntie, Coach, Dee..." required>
+          </div>
+
+          <div class="consent-box">
+            <input id="email-consent" type="checkbox" required>
+            <label for="email-consent">I agree to send my name, relationship, what I call the host, and my surprise result to <strong>suazgaazy@gmail.com</strong> through FormSubmit. FormSubmit retains submissions for up to 30 days. Delivery starts only after the recipient completes FormSubmit's one-time email verification.</label>
+          </div>
+
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
 
           <button class="reveal-button" type="submit">
-            <span>Reveal my surprise</span>
+            <span id="submit-label">Send my answers &amp; reveal</span>
             <span class="button-arrow" aria-hidden="true">↗</span>
           </button>
         </form>
-        <p class="privacy-note"><span class="privacy-mark" aria-hidden="true">✓</span> Your name and relationship stay in this browser. WhatsApp opens only when you tap Share.</p>
-
-        <section id="gift-result" class="gift-result" aria-labelledby="gift-title" hidden>
-          <div class="result-rule" aria-hidden="true"><span>✳</span></div>
-          <div class="result-ticket">
-            <div class="ticket-head">
-              <span id="gift-symbol" class="gift-symbol" aria-hidden="true"></span>
-              <span class="ticket-stamp">A LITTLE<br>JUST FOR YOU</span>
-            </div>
-            <p id="greeting-line" class="greeting-line" role="status" aria-atomic="true"></p>
-            <h2 id="gift-title" class="gift-title" tabindex="-1"></h2>
-            <p id="gift-description" class="gift-description"></p>
-            <p class="virtual-note">A little idea for a real-life moment. No parcel or purchase required.</p>
-          </div>
-          <button id="another-surprise" class="another-button" type="button">Pick another surprise <span aria-hidden="true">↻</span></button>
-
-          <div class="share-area">
-            <label for="share-message">Your WhatsApp message <span>edit it however you like</span></label>
-            <textarea id="share-message" rows="5" maxlength="1200" autocomplete="off" spellcheck="true"></textarea>
-            <a id="share-link" class="share-link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
-              <span>Open WhatsApp to share</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <p class="share-note">WhatsApp opens with your draft. You'll review and send it there.</p>
-          </div>
-        </section>
+        <p class="privacy-note"><span class="privacy-mark" aria-hidden="true">✓</span> Your answers are not sent unless you give the required consent and submit this form.</p>
       </section>
     </main>
+
+    <dialog id="surprise-dialog" class="surprise-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-content">
+        <button id="close-dialog" class="dialog-close" type="button" aria-label="Close your surprise">×</button>
+        <span class="dialog-sparkle sparkle-left" aria-hidden="true">✳</span>
+        <span class="dialog-sparkle sparkle-right" aria-hidden="true">✦</span>
+        <p class="hurray-mark" aria-hidden="true">✳</p>
+        <h2 id="dialog-title">Hurray, <span id="guest-greeting"></span>!</h2>
+        <p id="dialog-greeting" class="dialog-greeting" role="status"></p>
+
+        <button id="open-gift" class="gift-box-button" type="button" aria-expanded="false" aria-controls="revealed-gift">
+          <span class="gift-box-art" aria-hidden="true">
+            <span class="gift-box-bow"></span>
+            <span class="gift-box-lid"><span class="gift-box-lid-ribbon"></span></span>
+            <span class="gift-box-body"><span class="gift-box-body-ribbon"></span></span>
+          </span>
+          <span id="gift-box-prompt" class="gift-box-prompt">Tap or press Enter to open your surprise</span>
+        </button>
+
+        <section id="revealed-gift" class="revealed-gift" aria-labelledby="gift-title" hidden>
+          <p class="ticket-stamp">A LITTLE<br>JUST FOR YOU</p>
+          <h3 id="gift-title" class="gift-title" tabindex="-1"></h3>
+          <p id="gift-description" class="gift-description"></p>
+          <p class="virtual-note">A little idea for a real-life moment. No parcel or purchase required.</p>
+        </section>
+      </div>
+    </dialog>
 
     <noscript><p class="noscript-note">This surprise needs JavaScript to choose a gift. Your details are not saved.</p></noscript>
 
