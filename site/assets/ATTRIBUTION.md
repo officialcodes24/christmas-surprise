@@ -2,7 +2,8 @@
 
 The local gift illustrations are from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/assets/svg), graphics by Twemoji contributors, licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). The SVG files were whitespace-minified for delivery; no visual changes were made.
 
-Source revision: `b6b55fef1e8636b540a6d016a4729ca8cdf2e60b`  
+Source revision: `b6b55fef1e8636b540a6d016a4729ca8cdf2e60b`
+
 License text: [LICENSE-GRAPHICS](https://github.com/jdecked/twemoji/blob/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b/LICENSE-GRAPHICS)
 
 | Local file | Source SVG | Subject |
